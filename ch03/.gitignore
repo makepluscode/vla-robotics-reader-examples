@@ -1,0 +1,37 @@
+# uv / Python
+.venv/
+.uv_cache/
+uv.lock.bak
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+*.egg-info/
+*.egg
+
+# Track uv.lock to keep dependency resolution reproducible.
+# Ruff, test, and type-check caches
+.ruff_cache/
+.mypy_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDE / OS
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Env / local
+.env
+.env.local
+*.local

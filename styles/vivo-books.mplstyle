@@ -1,0 +1,10 @@
+# VIVO BOOKS. Blue, burnt orange, navy, neutral gray.
+axes.prop_cycle : cycler('color', ['1F6FB2', 'C2500A', '14416B', '6B7280'])
+text.color : 1A1F2B
+axes.labelcolor : 1A1F2B
+axes.edgecolor : 9CA3AF
+axes.axisbelow : True
+xtick.color : 3D4451
+ytick.color : 3D4451
+grid.color : D1D5DB
+grid.alpha : 0.8

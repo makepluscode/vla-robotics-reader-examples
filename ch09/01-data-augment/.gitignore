@@ -1,0 +1,7 @@
+# Local LeRobot datasets (augment_dataset.py output)
+datasets/
+# Training checkpoints
+checkpoints/
+
+# Hugging Face cache
+.cache/

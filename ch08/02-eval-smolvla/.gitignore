@@ -1,0 +1,7 @@
+# Outputs overwritten by each run of eval.py
+eval_results.json
+images/success_rate.png
+images/step_comparison.png
+
+# Hugging Face cache
+.cache/

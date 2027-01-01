@@ -1,0 +1,40 @@
+# Modified for the English edition: pin LeRobot 0.7.1.
+[project]
+name = "ch05-01-lerobot-pusht"
+version = "0.1.0"
+description = "Evaluate a pretrained Diffusion Policy in PushT"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "lerobot[dataset,diffusion,pusht]==0.7.1",
+    "imageio>=2.37,<3",
+    "torch>=2.15.0,<2.16.0",
+    "torchvision>=0.29.2,<0.30.0",
+]
+
+
+[dependency-groups]
+dev = [
+    "ruff>=0.8.0",
+    "pytest>=8.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+markers = [
+    "mujoco: requires MuJoCo runtime (EGL or OS default)",
+    "slow: episode-length integration",
+    "network: requires HF Hub access",
+]
+[tool.ruff]
+target-version = "py312"
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP"]
+ignore = ["E501"]
+
+[tool.ruff.format]
+quote-style = "double"

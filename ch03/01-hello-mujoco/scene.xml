@@ -1,0 +1,26 @@
+<mujoco>
+  <option gravity="0 0 -9.81"/>
+
+  <asset>
+    <!-- Light gray skybox -->
+    <texture type="skybox" builtin="gradient"
+             rgb1="0.7 0.7 0.7"
+             rgb2="0.7 0.7 0.7"
+             width="256" height="256"/>
+
+    <!-- Light gray floor and VIVO blue ball -->
+    <material name="vivo_blue" rgba="0.121569 0.435294 0.698039 1"/>
+    <material name="floor_light" rgba="0.88 0.88 0.88 1"/>
+  </asset>
+
+  <worldbody>
+    <!-- Floor -->
+    <geom type="plane" size="5 5 0.1" material="floor_light"/>
+
+    <!-- The free joint allows the ball to fall under gravity. -->
+    <body pos="0 0 5">
+      <freejoint/>
+      <geom type="sphere" size="0.1" material="vivo_blue"/>
+    </body>
+  </worldbody>
+</mujoco>

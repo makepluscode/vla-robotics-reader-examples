@@ -1,0 +1,58 @@
+<mujoco model="2dof_robot">
+  <!-- Use degrees for MJCF angle attributes such as joint range. -->
+  <compiler angle="degree"/>
+  <!-- Set gravity and the simulation time step. -->
+  <option gravity="0 0 -9.81" timestep="0.005"/>
+
+  <!-- Materials and skybox. -->
+  <asset>
+    <!-- Light gray skybox. -->
+    <texture type="skybox" builtin="gradient"
+             rgb1="0.75 0.75 0.75" rgb2="0.75 0.75 0.75"
+             width="256" height="256"/>
+
+    <material name="dark" rgba="0.2 0.2 0.2 0.5"/>
+    <material name="gray" rgba="0.8 0.8 0.8 1"/>
+    <material name="silver" rgba="0.9 0.9 0.9 1"/>
+    <material name="vivo_blue" rgba="0.121569 0.435294 0.698039 1"/>
+    <material name="vivo_orange" rgba="0.760784 0.313725 0.039216 1"/>
+  </asset>
+
+  <!-- Objects in the world. -->
+  <worldbody>
+    <light pos="0 0 2" dir="0 0 -1" type="directional"/>
+    <geom type="plane" size="2 2 0.1" material="silver"/>
+
+    <body name="base" pos="0 0 0.05">
+      <geom type="cylinder" size="0.1 0.05" material="dark" contype="0" conaffinity="0"/>
+
+      <body name="link1" pos="0 0 0.05">
+        <joint name="joint1" type="hinge" axis="0 -1 0" range="-45 45" damping="10"/>
+        <geom type="cylinder" size="0.06 0.06" euler="90 0 0" material="vivo_blue"/>
+        <geom type="cylinder" size="0.04 0.2" pos="0 0 0.2" material="gray"/>
+
+        <body name="link2" pos="0 0 0.4">
+          <joint name="joint2" type="hinge" axis="0 -1 0" range="-45 45" damping="10"/>
+          <geom type="cylinder" size="0.05 0.05" euler="90 0 0" material="vivo_blue"/>
+          <geom type="cylinder" size="0.03 0.15" pos="0 0 0.15" material="gray"/>
+
+          <body name="end_effector" pos="0 0 0.3">
+            <geom type="sphere" size="0.06" material="vivo_orange"/>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <!-- Unit-gear motors accept joint torque commands in N·m. -->
+  <actuator>
+    <motor name="motor_j1" joint="joint1"/>
+    <motor name="motor_j2" joint="joint2"/>
+  </actuator>
+
+  <!-- Start near the settled pose of example 01 (+45 degrees at both joints). -->
+  <keyframe>
+    <key name="init" qpos="0.7864 0.7878" qvel="0 0"/>
+  </keyframe>
+
+</mujoco>

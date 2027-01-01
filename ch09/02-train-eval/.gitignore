@@ -1,0 +1,13 @@
+# Training checkpoints
+checkpoints/
+
+# Outputs from train.py, eval.py, and compare.py
+train_20k.log
+eval.log
+eval.json
+compare.md
+screenshot.png
+images/
+
+# Hugging Face cache
+.cache/
